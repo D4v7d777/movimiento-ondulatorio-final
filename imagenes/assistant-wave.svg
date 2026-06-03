@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">Asistente de ondas</title>
+  <desc id="desc">Avatar circular del asistente del cuaderno de movimiento ondulatorio.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e2a43"/>
+      <stop offset="100%" stop-color="#1ca0a8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="160" cy="160" r="150" fill="url(#bg)"/>
+  <circle cx="160" cy="160" r="118" fill="#0a1f31" opacity="0.72"/>
+  <path d="M72 180C94 130 124 130 146 180S198 230 220 180S270 130 292 180" fill="none" stroke="#6ff6ff" stroke-width="14" stroke-linecap="round"/>
+  <path d="M72 208C94 258 124 258 146 208S198 158 220 208S270 258 292 208" fill="none" stroke="#ffd57a" stroke-width="12" stroke-linecap="round" opacity="0.92"/>
+  <circle cx="112" cy="112" r="18" fill="#effaff"/>
+  <circle cx="208" cy="112" r="18" fill="#effaff"/>
+  <circle cx="112" cy="112" r="8" fill="#16344b"/>
+  <circle cx="208" cy="112" r="8" fill="#16344b"/>
+  <path d="M116 118C126 138 144 150 160 150C176 150 194 138 204 118" fill="none" stroke="#effaff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M98 88C106 74 120 66 138 64M182 64C200 66 214 74 222 88" fill="none" stroke="#6ff6ff" stroke-width="10" stroke-linecap="round"/>
+</svg>

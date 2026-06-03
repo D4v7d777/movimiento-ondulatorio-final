@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Aplicaciones del movimiento ondulatorio</title>
+  <desc id="desc">Composicion con radio, agua, antena y diagnostico medico para representar aplicaciones.</desc>
+  <rect width="1200" height="820" rx="36" fill="#f1f6fb"/>
+  <g transform="translate(58,58)">
+    <rect x="0" y="0" width="1084" height="704" rx="30" fill="#0f2334"/>
+    <text x="58" y="76" font-size="46" font-family="'Bricolage Grotesque', Arial, sans-serif" font-weight="800" fill="#eef8ff">Aplicaciones del movimiento ondulatorio</text>
+    <g transform="translate(56,150)">
+      <rect x="0" y="0" width="290" height="234" rx="26" fill="#16354c"/>
+      <circle cx="146" cy="112" r="66" fill="#1d4e65"/>
+      <path d="M146 112L212 56M146 112L240 112M146 112L212 168" stroke="#7cecff" stroke-width="8" stroke-linecap="round"/>
+      <text x="42" y="206" font-size="28" font-family="'Source Serif 4', Georgia, serif" fill="#d8ecf5">Ondas sonoras</text>
+    </g>
+    <g transform="translate(396,150)">
+      <rect x="0" y="0" width="290" height="234" rx="26" fill="#fdf9ef"/>
+      <path d="M36 162C88 122 138 122 192 162S296 202 348 162" fill="none" stroke="#2ec0f5" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="100" cy="110" r="52" fill="#ffd899"/>
+      <path d="M100 58V162M48 110H152" stroke="#ffffff" stroke-width="8" opacity="0.55"/>
+      <text x="42" y="206" font-size="28" font-family="'Source Serif 4', Georgia, serif" fill="#33506a">Ondas en el agua</text>
+    </g>
+    <g transform="translate(736,150)">
+      <rect x="0" y="0" width="290" height="234" rx="26" fill="#16354c"/>
+      <path d="M146 188V74" stroke="#eef8ff" stroke-width="10" stroke-linecap="round"/>
+      <path d="M110 188H182" stroke="#eef8ff" stroke-width="10" stroke-linecap="round"/>
+      <path d="M146 74C192 74 222 98 238 126M146 74C100 74 70 98 54 126" fill="none" stroke="#7de7ff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M146 52C220 52 270 96 292 146M146 52C72 52 22 96 0 146" fill="none" stroke="#ffd57a" stroke-width="6" stroke-linecap="round"/>
+      <text x="42" y="206" font-size="28" font-family="'Source Serif 4', Georgia, serif" fill="#d8ecf5">Telecomunicaciones</text>
+    </g>
+    <g transform="translate(168,446)">
+      <rect x="0" y="0" width="748" height="180" rx="34" fill="#fffdf8"/>
+      <text x="48" y="70" font-size="36" font-family="'Bricolage Grotesque', Arial, sans-serif" font-weight="800" fill="#21415b">La idea central:</text>
+      <text x="48" y="116" font-size="28" font-family="'Source Serif 4', Georgia, serif" fill="#48667f">la misma matematica basica permite describir sonido, luz, pulsos, vibraciones y transferencia de energia.</text>
+    </g>
+  </g>
+</svg>

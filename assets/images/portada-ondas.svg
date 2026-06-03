@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Portada de movimiento ondulatorio</title>
+  <desc id="desc">Ilustracion original con pizarra, ondas, cuaderno y recursos de laboratorio.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061726"/>
+      <stop offset="48%" stop-color="#0f3651"/>
+      <stop offset="100%" stop-color="#1f6f78"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15354c"/>
+      <stop offset="100%" stop-color="#0a2232"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8d07f"/>
+      <stop offset="100%" stop-color="#f18f4e"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9ff9ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#9ff9ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1320" cy="150" r="210" fill="url(#glowA)"/>
+  <circle cx="250" cy="190" r="180" fill="url(#glowA)" opacity="0.5"/>
+  <path d="M0 840C220 760 360 930 560 850C760 770 950 680 1190 770C1350 830 1470 820 1600 760V1000H0Z" fill="#062133" opacity="0.88"/>
+  <path d="M0 880C170 815 300 955 520 900C770 838 962 780 1184 844C1360 894 1490 890 1600 856V1000H0Z" fill="#0a2c41" opacity="0.82"/>
+
+  <g transform="translate(105,150)">
+    <rect x="0" y="0" width="920" height="520" rx="34" fill="#d59b61"/>
+    <rect x="28" y="28" width="864" height="464" rx="26" fill="#081923"/>
+    <rect x="68" y="74" width="785" height="374" rx="22" fill="url(#panel)" stroke="#52e7f8" stroke-opacity="0.38" stroke-width="4"/>
+    <text x="108" y="158" font-size="92" font-family="'Bricolage Grotesque', Arial, sans-serif" font-weight="800" fill="#eef8ff">MOVIMIENTO</text>
+    <text x="108" y="246" font-size="92" font-family="'Bricolage Grotesque', Arial, sans-serif" font-weight="800" fill="#eef8ff">ONDULATORIO</text>
+    <text x="116" y="320" font-size="34" font-family="'Source Serif 4', Georgia, serif" fill="#a7cce1">Perturbaciones, pulsos, armonicas, superposicion y fenomenos reales</text>
+    <path d="M116 382C150 330 196 330 228 382S298 434 332 382S402 330 438 382S510 434 546 382S620 330 654 382S720 434 756 382" fill="none" stroke="#5ef4ff" stroke-width="8" stroke-linecap="round"/>
+    <path d="M116 432C150 480 192 480 228 432S298 384 332 432S404 480 438 432S510 384 546 432S618 480 654 432S720 384 756 432" fill="none" stroke="#ffd57a" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+    <g transform="translate(760,120)">
+      <circle cx="0" cy="0" r="54" fill="#11293c" stroke="#5ef4ff" stroke-width="6"/>
+      <circle cx="0" cy="0" r="22" fill="#5ef4ff"/>
+      <path d="M-122 0H-52M52 0H122M0 -122V-52M0 52V122" stroke="#89f0ff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+      <circle cx="0" cy="0" r="116" fill="none" stroke="#74ebff" stroke-width="4" stroke-dasharray="10 16" opacity="0.6"/>
+    </g>
+    <g transform="translate(136,334)" filter="url(#softGlow)">
+      <path d="M0 42C46 42 46 8 92 8S138 42 184 42S230 8 276 8S322 42 368 42S414 8 460 8" fill="none" stroke="#8eff9a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M0 90C46 90 46 56 92 56S138 90 184 90S230 56 276 56S322 90 368 90S414 56 460 56" fill="none" stroke="#ff8db4" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+    </g>
+  </g>
+
+  <g transform="translate(1060,210)">
+    <rect x="0" y="0" width="380" height="500" rx="36" fill="#f8f1e1"/>
+    <rect x="38" y="40" width="304" height="420" rx="22" fill="#fffdf8"/>
+    <rect x="78" y="88" width="2" height="332" fill="#ef8d8d" opacity="0.7"/>
+    <g opacity="0.55" stroke="#8fd7ea" stroke-width="2">
+      <path d="M56 126H324"/>
+      <path d="M56 164H324"/>
+      <path d="M56 202H324"/>
+      <path d="M56 240H324"/>
+      <path d="M56 278H324"/>
+      <path d="M56 316H324"/>
+      <path d="M56 354H324"/>
+      <path d="M56 392H324"/>
+    </g>
+    <text x="70" y="94" font-size="28" font-family="'Bricolage Grotesque', Arial, sans-serif" font-weight="700" fill="#23445f">Cuaderno interactivo</text>
+    <text x="98" y="144" font-size="26" font-family="'Source Serif 4', Georgia, serif" fill="#2b4a63">Que es una onda</text>
+    <text x="98" y="182" font-size="26" font-family="'Source Serif 4', Georgia, serif" fill="#2b4a63">Pulse y direccion</text>
+    <text x="98" y="220" font-size="26" font-family="'Source Serif 4', Georgia, serif" fill="#2b4a63">Onda armonica</text>
+    <text x="98" y="258" font-size="26" font-family="'Source Serif 4', Georgia, serif" fill="#2b4a63">Longitud y periodo</text>
+    <text x="98" y="296" font-size="26" font-family="'Source Serif 4', Georgia, serif" fill="#2b4a63">Superposicion</text>
+    <text x="98" y="334" font-size="26" font-family="'Source Serif 4', Georgia, serif" fill="#2b4a63">Laboratorios</text>
+    <text x="98" y="372" font-size="26" font-family="'Source Serif 4', Georgia, serif" fill="#2b4a63">Aplicaciones</text>
+    <path d="M82 136L96 136" stroke="#f18f4e" stroke-width="6" stroke-linecap="round"/>
+    <path d="M82 174L96 174" stroke="#56d7f2" stroke-width="6" stroke-linecap="round"/>
+    <path d="M82 212L96 212" stroke="#8fe788" stroke-width="6" stroke-linecap="round"/>
+    <path d="M82 250L96 250" stroke="#ffd57a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M82 288L96 288" stroke="#e585c7" stroke-width="6" stroke-linecap="round"/>
+    <path d="M82 326L96 326" stroke="#7fc8ff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M82 364L96 364" stroke="#4bd3a8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(1120,740)">
+    <rect x="0" y="0" width="250" height="110" rx="24" fill="#0d2334" stroke="#74ebff" stroke-opacity="0.35"/>
+    <text x="30" y="45" font-size="28" font-family="'Bricolage Grotesque', Arial, sans-serif" font-weight="700" fill="#eff8ff">Tema central</text>
+    <text x="30" y="78" font-size="22" font-family="'Source Serif 4', Georgia, serif" fill="#a9d2e2">ondas en medios, energia y forma</text>
+  </g>
+
+  <g transform="translate(90,780)">
+    <path d="M0 52C56 0 110 0 166 52S276 104 332 52S442 0 498 52S608 104 664 52S774 0 830 52" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="0" cy="52" r="10" fill="#ffe6a8"/>
+    <circle cx="830" cy="52" r="10" fill="#ffe6a8"/>
+  </g>
+</svg>

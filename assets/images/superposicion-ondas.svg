@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Superposicion de ondas</title>
+  <desc id="desc">Tres curvas muestran dos ondas individuales y su onda resultante.</desc>
+  <rect width="1200" height="820" rx="36" fill="#f7f0f8"/>
+  <rect x="60" y="60" width="1080" height="700" rx="30" fill="#fffdfc"/>
+  <g opacity="0.46" stroke="#d2dfeb" stroke-width="2">
+    <path d="M92 176H1108"/><path d="M92 236H1108"/><path d="M92 296H1108"/><path d="M92 356H1108"/><path d="M92 416H1108"/><path d="M92 476H1108"/><path d="M92 536H1108"/><path d="M92 596H1108"/>
+    <path d="M180 116V708"/><path d="M300 116V708"/><path d="M420 116V708"/><path d="M540 116V708"/><path d="M660 116V708"/><path d="M780 116V708"/><path d="M900 116V708"/><path d="M1020 116V708"/>
+  </g>
+  <path d="M92 416H1108" stroke="#839ab0" stroke-width="3"/>
+  <path d="M600 116V708" stroke="#839ab0" stroke-width="3"/>
+  <text x="112" y="136" font-size="46" font-family="'Bricolage Grotesque', Arial, sans-serif" font-weight="800" fill="#273e56">Superposicion e interferencia</text>
+  <path d="M116 418C160 340 210 340 254 418S348 496 392 418S486 340 530 418S624 496 668 418S762 340 806 418S900 496 944 418S1038 340 1082 418" fill="none" stroke="#36b3ff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M116 418C160 460 210 460 254 418S348 376 392 418S486 460 530 418S624 376 668 418S762 460 806 418S900 376 944 418S1038 460 1082 418" fill="none" stroke="#56d36d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M116 418C160 382 210 382 254 418S348 532 392 418S486 224 530 418S624 532 668 418S762 382 806 418S900 342 944 418S1038 612 1082 418" fill="none" stroke="#1f2a44" stroke-width="9" stroke-linecap="round" opacity="0.92"/>
+  <g transform="translate(116,644)">
+    <rect x="0" y="0" width="270" height="72" rx="20" fill="#eef6fd"/>
+    <path d="M26 36H78" stroke="#36b3ff" stroke-width="6" stroke-linecap="round"/>
+    <text x="98" y="44" font-size="24" font-family="'Source Serif 4', Georgia, serif" fill="#2d4a62">Onda 1</text>
+  </g>
+  <g transform="translate(430,644)">
+    <rect x="0" y="0" width="270" height="72" rx="20" fill="#effbef"/>
+    <path d="M26 36H78" stroke="#56d36d" stroke-width="6" stroke-linecap="round"/>
+    <text x="98" y="44" font-size="24" font-family="'Source Serif 4', Georgia, serif" fill="#2d4a62">Onda 2</text>
+  </g>
+  <g transform="translate(744,644)">
+    <rect x="0" y="0" width="270" height="72" rx="20" fill="#f6f1ff"/>
+    <path d="M26 36H78" stroke="#1f2a44" stroke-width="8" stroke-linecap="round"/>
+    <text x="98" y="44" font-size="24" font-family="'Source Serif 4', Georgia, serif" fill="#2d4a62">Resultante</text>
+  </g>
+</svg>

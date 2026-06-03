@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">Avatar de Fourier</title>
+  <desc id="desc">Monograma de Fourier con sumas armonicas.</desc>
+  <circle cx="160" cy="160" r="154" fill="#12331a"/>
+  <circle cx="160" cy="160" r="118" fill="#195327"/>
+  <path d="M60 196C88 150 112 150 140 196S196 242 224 196S280 150 308 196" fill="none" stroke="#7df08a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M60 164C88 132 112 132 140 164S196 196 224 164S280 132 308 164" fill="none" stroke="#ffd57a" stroke-width="8" stroke-linecap="round" opacity="0.95"/>
+  <text x="160" y="168" text-anchor="middle" font-size="96" font-family="'Bricolage Grotesque', Arial, sans-serif" font-weight="800" fill="#fafff7">F</text>
+  <text x="160" y="246" text-anchor="middle" font-size="28" font-family="'Source Serif 4', Georgia, serif" fill="#d8efd7">Fourier</text>
+</svg>
