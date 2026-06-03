@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movimiento Ondulatorio | Cuaderno Interactivo</title>
+  <meta
+    name="description"
+    content="Cuaderno interactivo sobre movimiento ondulatorio, propagacion, ondas armonicas, superposicion y laboratorios visuales."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="intro-screen" id="introScreen" aria-label="Portada del proyecto">
+    <div class="intro-backdrop"></div>
+    <div class="intro-glow intro-glow-a"></div>
+    <div class="intro-glow intro-glow-b"></div>
+    <section class="intro-panel">
+      <div class="intro-copy-block">
+        <p class="eyebrow intro-kicker">Fisica III · Cuaderno inmersivo</p>
+        <h1>Movimiento ondulatorio</h1>
+        <p class="intro-copy">
+          Un entorno visual y tecnico para estudiar como se propaga una perturbacion,
+          como se modela con funciones de onda y como aparecen fenomenos como la interferencia.
+        </p>
+
+        <div class="intro-credit-grid" aria-label="Datos del proyecto">
+          <article class="intro-credit-card">
+            <span class="intro-credit-label">Estudiante</span>
+            <strong>Steve David Franco Jimenez</strong>
+          </article>
+          <article class="intro-credit-card">
+            <span class="intro-credit-label">Codigo</span>
+            <strong>1125080296</strong>
+          </article>
+          <article class="intro-credit-card">
+            <span class="intro-credit-label">Materia</span>
+            <strong>Fisica III</strong>
+          </article>
+        </div>
+
+        <div class="intro-actions">
+          <button class="paper-btn intro-enter-btn" id="enterSiteBtn" type="button">
+            Entrar al cuaderno
+          </button>
+          <a class="glass-link" href="Movimiento ondulatorio.pdf" target="_blank" rel="noreferrer">
+            Abrir PDF base
+          </a>
+        </div>
+      </div>
+
+      <figure class="intro-figure">
+        <img src="assets/images/portada-ondas.svg" alt="Portada ilustrada sobre movimiento ondulatorio">
+      </figure>
+    </section>
+  </div>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-blob ambient-blob-a"></div>
+    <div class="ambient-blob ambient-blob-b"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <p class="eyebrow">Cuaderno de estudio</p>
+        <h1>Movimiento Ondulatorio</h1>
+        <p class="brand-copy">
+          PDF reconstruido + ampliacion teorica + chatbot + laboratorios interactivos.
+        </p>
+      </div>
+
+      <div class="topbar-actions">
+        <nav class="main-nav" aria-label="Secciones principales">
+          <button class="nav-pill is-active" data-view-target="home" type="button">Inicio</button>
+          <button class="nav-pill" data-view-target="notebook" type="button">Cuaderno</button>
+          <button class="nav-pill" data-view-target="labs" type="button">Laboratorios</button>
+          <button class="nav-pill" data-view-target="sources" type="button">Fuentes</button>
+        </nav>
+
+        <div class="toolbar-strip">
+          <div class="theme-picker" aria-label="Temas visuales">
+            <button class="theme-dot dot-dark active" data-theme="dark" type="button" title="Dark"></button>
+            <button class="theme-dot dot-light" data-theme="light" type="button" title="Light"></button>
+            <button class="theme-dot dot-forest" data-theme="forest" type="button" title="Forest"></button>
+            <button class="theme-dot dot-sunset" data-theme="sunset" type="button" title="Sunset"></button>
+            <button class="theme-dot dot-ocean" data-theme="ocean" type="button" title="Ocean"></button>
+            <button class="theme-dot dot-neon" data-theme="neon" type="button" title="Neon"></button>
+            <button class="theme-dot dot-aurora" data-theme="aurora" type="button" title="Aurora"></button>
+          </div>
+
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            10 hojas + 7 laboratorios + chat local
+          </div>
+
+          <div class="clock-card">
+            <span id="dateLabel">Cargando fecha</span>
+            <strong id="clockLabel">--:--</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section id="view-home" class="view is-active" aria-labelledby="homeTitle">
+        <section class="hero-layout">
+          <article class="hero-note">
+            <p class="eyebrow">Ruta sugerida</p>
+            <h2 id="homeTitle">Del foco de perturbacion a la interferencia visible</h2>
+            <p class="hero-copy">
+              Esta version toma la estructura del PDF en forma de cuaderno y la convierte en una
+              experiencia mas clara: hojas amplias, formulas explicadas, imagenes originales y laboratorios
+              interactivos listos para comparar propagacion, ondas armonicas y superposicion.
+            </p>
+
+            <div class="fact-strip">
+              <article class="fact-chip">
+                <strong>Propagacion</strong>
+                <span>energia sin transporte neto de materia</span>
+              </article>
+              <article class="fact-chip">
+                <strong>Modelo</strong>
+                <span>$$\psi(x,t)$$, $$v = \lambda f$$, $$\omega = kv$$</span>
+              </article>
+              <article class="fact-chip">
+                <strong>Fenomenos</strong>
+                <span>pulsos, armonicas, interferencia y aplicaciones</span>
+              </article>
+            </div>
+
+            <div class="hero-actions">
+              <button class="paper-btn" data-view-target="notebook" data-page-target="0" type="button">
+                Abrir cuaderno
+              </button>
+              <button class="paper-btn secondary" data-view-target="labs" type="button">
+                Ir al laboratorio
+              </button>
+            </div>
+          </article>
+
+          <aside class="hero-visual-stack">
+            <article class="hero-cover-card">
+              <div class="hero-ribbon">Ilustracion original del proyecto</div>
+              <img src="assets/images/portada-ondas.svg" alt="Portada visual del proyecto de movimiento ondulatorio">
+            </article>
+
+            <article class="hero-summary-card">
+              <p class="eyebrow">Mejoras frente al sitio anterior</p>
+              <ul class="plain-list">
+                <li>Mas espacio entre bloques y una navegacion mucho mas limpia.</li>
+                <li>Cuaderno central en doble pagina inspirado directamente en el PDF.</li>
+                <li>Laboratorios integrados con sincronizacion de tema visual.</li>
+              </ul>
+            </article>
+          </aside>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Cuaderno principal</p>
+              <h3>Mapa de estudio</h3>
+            </div>
+            <button class="paper-link-btn" data-view-target="notebook" data-page-target="0" type="button">
+              Ver las 10 hojas
+            </button>
+          </div>
+          <div class="module-grid" id="moduleGrid"></div>
+        </section>
+
+        <section class="section-block split-section">
+          <article class="feature-panel">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Aspecto del cuaderno</p>
+                <h3>Una libreta doble, no una tarjeta saturada</h3>
+              </div>
+            </div>
+            <p class="section-copy">
+              Cada hoja mezcla lo que aparece en el PDF con ampliaciones utiles para clase:
+              definiciones, formulas, cuadros de ideas, comparaciones y actividades para llevar el tema al laboratorio.
+            </p>
+            <div class="preview-swatch-grid">
+              <article class="preview-swatch">
+                <span>01</span>
+                <strong>Perturbacion y foco</strong>
+              </article>
+              <article class="preview-swatch">
+                <span>02</span>
+                <strong>Clasificacion de ondas</strong>
+              </article>
+              <article class="preview-swatch">
+                <span>03</span>
+                <strong>Funciones de onda</strong>
+              </article>
+              <article class="preview-swatch">
+                <span>04</span>
+                <strong>Interferencia y aplicaciones</strong>
+              </article>
+            </div>
+          </article>
+
+          <article class="feature-panel feature-panel-image">
+            <img src="assets/images/clasificacion-ondas.svg" alt="Resumen visual de clasificacion de ondas">
+          </article>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Laboratorio visual</p>
+              <h3>Animaciones y simulaciones del proyecto</h3>
+            </div>
+            <button class="paper-link-btn" data-view-target="labs" type="button">
+              Abrir laboratorio completo
+            </button>
+          </div>
+          <div class="lab-preview-grid" id="homeLabGrid"></div>
+        </section>
+
+        <section class="section-block media-grid" id="videoGuideSection">
+          <article class="feature-panel media-card video-card">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Video recomendado</p>
+                <h3>Movimiento ondulatorio en video</h3>
+              </div>
+            </div>
+            <div class="video-frame video-poster">
+              <a
+                id="videoGuideLink"
+                class="video-poster-link"
+                href="https://youtu.be/3b4Vv8zIwt4"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Abrir video de movimiento ondulatorio"
+              >
+                <img
+                  src="imagenes/video_movimiento_ondulatorio.png"
+                  alt="Caratula del video de movimiento ondulatorio"
+                >
+                <span class="video-play-badge" aria-hidden="true">▶</span>
+                <span class="video-poster-caption">Abrir video</span>
+              </a>
+            </div>
+            <p class="section-copy media-copy">
+              Seccion de apoyo para complementar el cuaderno con una explicacion audiovisual directa sobre
+              propagacion, clasificacion de ondas y relaciones fundamentales del tema.
+            </p>
+          </article>
+
+          <article class="feature-panel media-card qr-card">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Acceso rapido</p>
+                <h3>Link directo y codigo QR</h3>
+              </div>
+            </div>
+            <figure class="qr-figure">
+              <img src="imagenes/video_movimiento_ondulatorio_qr.png" alt="Codigo QR del video de movimiento ondulatorio">
+            </figure>
+            <a class="glass-link" href="https://youtu.be/3b4Vv8zIwt4" target="_blank" rel="noreferrer">
+              Abrir en YouTube
+            </a>
+            <div class="video-link-box">
+              <span>Link</span>
+              <code>https://youtu.be/3b4Vv8zIwt4</code>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <section id="view-notebook" class="view" aria-labelledby="notebookTitle">
+        <div class="notebook-shell" id="notebookShell">
+          <div class="notebook-topbar">
+            <div>
+              <p class="eyebrow">Cuaderno escolar interactivo</p>
+              <h2 id="notebookTitle">Hojas del movimiento ondulatorio</h2>
+            </div>
+          </div>
+
+          <div class="chapter-tabs" id="chapterTabs" aria-label="Pestanas del cuaderno"></div>
+
+          <div class="spread-stage" id="spreadStage">
+            <div class="spread-shadow spread-shadow-a" aria-hidden="true"></div>
+            <div class="spread-shadow spread-shadow-b" aria-hidden="true"></div>
+            <div class="spread-book-shell" id="paperSheetShell">
+              <article class="spread-book is-visible" id="paperSheet"></article>
+            </div>
+          </div>
+
+          <div class="notebook-footer">
+            <div class="notebook-controls is-dock">
+              <button class="paper-btn secondary" id="prevPageBtn" type="button">Hoja anterior</button>
+              <div class="page-indicator" id="pageIndicator">Hoja 1 / 10</div>
+              <button class="paper-btn" id="nextPageBtn" type="button">Hoja siguiente</button>
+              <button class="paper-btn secondary notebook-size-btn" id="toggleNotebookSizeBtn" type="button" aria-pressed="false">
+                Pantalla grande
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-labs" class="view" aria-labelledby="labsTitle">
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Simulaciones propias</p>
+              <h2 id="labsTitle">Laboratorio ondulatorio</h2>
+            </div>
+          </div>
+          <p class="section-copy labs-intro">
+            Aqui estan las 4 animaciones que venian en la carpeta y varias nuevas para completar el recorrido:
+            pulso viajero, ondas estacionarias y relaciones entre rapidez, frecuencia y longitud de onda.
+          </p>
+          <div class="lab-grid" id="labGrid"></div>
+        </section>
+      </section>
+
+      <section id="view-sources" class="view" aria-labelledby="sourcesTitle">
+        <div class="source-layout">
+          <article class="source-paper">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Material base de esta carpeta</p>
+                <h2 id="sourcesTitle">PDF original y expansion realizada</h2>
+              </div>
+            </div>
+            <p class="section-copy">
+              El PDF de esta carpeta aporta la estructura en forma de cuaderno, la introduccion al fenomeno ondulatorio,
+              la clasificacion de ondas, la notacion de la funcion de onda, la onda armonica y la idea de superposicion.
+              Este sitio toma esa base y la desarrolla en un formato mas extenso y navegable.
+            </p>
+            <div class="source-gallery" id="sourceGallery"></div>
+          </article>
+
+          <aside class="source-side">
+            <article class="side-card">
+              <p class="eyebrow">Lo que se amplio</p>
+              <ul class="plain-list">
+                <li>Explicacion por etapas para cada ecuacion importante.</li>
+                <li>Extensiones sobre interferencia, ondas estacionarias y usos reales.</li>
+                <li>Laboratorios sincronizados con los temas del cuaderno.</li>
+                <li>Chatbot con base local de respuestas y accesos directos.</li>
+              </ul>
+            </article>
+
+            <article class="side-card">
+              <p class="eyebrow">Recursos</p>
+              <div class="resource-links">
+                <a class="glass-link" href="Movimiento ondulatorio.pdf" target="_blank" rel="noreferrer">Abrir PDF completo</a>
+                <button class="glass-link as-button" data-view-target="notebook" data-page-target="0" type="button">Ir al cuaderno</button>
+                <button class="glass-link as-button" data-view-target="labs" type="button">Ir a laboratorios</button>
+              </div>
+            </article>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button class="chat-fab" id="chatFab" type="button" aria-label="Abrir asistente del cuaderno">
+    <span class="chat-fab-ring" aria-hidden="true"></span>
+    <img id="chatFabImg" class="chat-fab-img" src="chat bot imagenes/ai_assistant.png" alt="Chatbot del cuaderno">
+    <span class="chat-fab-bubble">Asistente del cuaderno</span>
+  </button>
+
+  <div class="chat-window" id="chatWindow" aria-live="polite" aria-label="Tutor virtual de movimiento ondulatorio">
+    <div class="chat-header" id="chatDragHandle">
+      <div class="chat-header-left">
+        <div id="chatAvatar" class="chat-avatar-frame">
+          <img src="chat bot imagenes/ai_assistant.png" alt="Avatar del asistente">
+        </div>
+        <div>
+          <div class="chat-name" id="chatName">Asistente de ondas</div>
+          <div class="chat-status"><span class="status-dot"></span> En linea</div>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button class="chat-icon-btn" id="chatConfigBtn" type="button" aria-label="Configurar API" title="Configurar API">🔑</button>
+        <button class="chat-icon-btn" id="chatScientistBtn" type="button" aria-label="Cambiar experto" title="Cambiar experto">👥</button>
+        <button class="chat-icon-btn" id="chatCloseBtn" type="button" aria-label="Cerrar chat" title="Cerrar chat">✕</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">
+          Puedo resumir el cuaderno, explicar formulas, llevarte a una hoja o abrir un laboratorio concreto.
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-quick-actions" id="chatQuickActions">
+      <button class="chat-action-btn" id="chatActionNotebook" type="button"><span class="action-icon">📘</span>Cuaderno</button>
+      <button class="chat-action-btn" id="chatActionVideo" type="button"><span class="action-icon">▶</span>Video</button>
+      <button class="chat-action-btn" id="chatActionLabs" type="button"><span class="action-icon">🧪</span>Laboratorio</button>
+      <button class="chat-action-btn" id="chatActionPulse" type="button"><span class="action-icon">〰</span>Pulsos</button>
+      <button class="chat-action-btn" id="chatActionHarmonic" type="button"><span class="action-icon">∿</span>Armonicas</button>
+      <button class="chat-action-btn" id="chatActionHome" type="button"><span class="action-icon">⌂</span>Inicio</button>
+    </div>
+
+    <div class="chat-config hidden" id="chatConfigPanel" aria-label="Configuracion del chatbot">
+      <label class="chat-label" for="chatApiKeyInput">API key</label>
+      <input id="chatApiKeyInput" class="chat-input" type="password" placeholder="sk-...">
+      <label class="chat-label" for="chatModelInput">Modelo</label>
+      <input id="chatModelInput" class="chat-input" type="text" placeholder="gpt-4o-mini">
+      <button class="paper-btn" id="saveApiBtn" type="button">Guardar configuracion</button>
+      <p class="chat-helper">
+        Si no guardas una clave, el chat responde usando la base local del cuaderno y de las animaciones.
+      </p>
+    </div>
+
+    <div class="chat-input-area">
+      <button class="chat-media-btn" id="chatCameraBtn" type="button" aria-label="Camara o subir imagen" title="Camara o subir imagen">📷</button>
+      <button class="chat-media-btn" id="micBtn" type="button" aria-label="Microfono" title="Microfono">🎙</button>
+      <div id="imagePreviewArea" class="chat-image-preview hidden">
+        <img id="attachedImagePreview" alt="Imagen adjunta para el chatbot">
+        <button id="removeAttachedImageBtn" class="chat-image-remove" type="button" aria-label="Quitar imagen adjunta">✕</button>
+      </div>
+      <input
+        class="chat-input"
+        id="chatInput"
+        type="text"
+        placeholder="Pregunta por pulsos, lambda, periodo, interferencia o aplicaciones..."
+      >
+      <button class="chat-send-btn" id="sendChatBtn" type="button" aria-label="Enviar mensaje">➤</button>
+    </div>
+  </div>
+
+  <div class="camera-modal hidden" id="cameraModal" aria-label="Capturar o subir imagen">
+    <div class="camera-panel">
+      <h3>Capturar o subir imagen</h3>
+      <video id="cameraStream" autoplay playsinline class="hidden"></video>
+      <canvas id="cameraCanvas" class="hidden"></canvas>
+      <img id="cameraPreview" alt="Vista previa de la imagen capturada" class="hidden">
+      <div class="camera-actions">
+        <button class="paper-btn" id="btnStartCam" type="button">Tomar foto</button>
+        <button class="paper-btn hidden" id="btnCapture" type="button">Capturar</button>
+        <label class="paper-btn secondary camera-upload-label">
+          Subir
+          <input id="cameraUploadInput" type="file" accept="image/*" hidden>
+        </label>
+        <button class="paper-btn hidden" id="btnUseImage" type="button">Usar imagen</button>
+      </div>
+      <button class="glass-link camera-cancel-btn" id="closeCameraModalBtn" type="button">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="scientist-overlay" id="scientistOverlay">
+    <div class="scientist-modal">
+      <p class="eyebrow">Especialistas del chatbot</p>
+      <h2>Elige un modo de explicacion</h2>
+      <p class="section-copy">
+        Cada experto enfatiza una mirada distinta sobre el movimiento ondulatorio.
+      </p>
+      <div class="scientist-grid" id="scientistSelector"></div>
+    </div>
+  </div>
+
+  <div class="cinematic-overlay" id="cinematicOverlay">
+    <div class="cinematic-content">
+      <div class="cinematic-icon" id="cinematicIcon"></div>
+      <h2 id="cinematicName"></h2>
+      <p id="cinematicQuote"></p>
+    </div>
+  </div>
+
+  <div class="media-viewer-overlay" id="mediaViewerOverlay" aria-hidden="true">
+    <div class="media-viewer-shell">
+      <div class="media-viewer-topbar">
+        <div>
+          <p class="eyebrow">Apertura automatica</p>
+          <h3 id="mediaViewerTitle">Contenido interactivo</h3>
+        </div>
+        <div class="media-viewer-actions">
+          <a class="glass-link" id="mediaViewerExternalLink" href="#" target="_blank" rel="noreferrer">Abrir aparte</a>
+          <button class="chat-icon-btn media-viewer-close" id="mediaViewerCloseBtn" type="button" aria-label="Cerrar visor">✕</button>
+        </div>
+      </div>
+      <div class="media-viewer-frame-wrap">
+        <iframe id="mediaViewerFrame" title="Visor multimedia del proyecto" allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

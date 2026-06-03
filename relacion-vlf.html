@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio: v = lambda f</title>
+  <style>
+    :root,
+    :root[data-theme="dark"] {
+      --bg-primary: #0e0e10;
+      --bg-panel: rgba(28, 28, 34, 0.96);
+      --bg-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(0, 229, 255, 0.25);
+      --text: #f4f4f8;
+      --muted: #8e8ea0;
+      --accent: #00e5ff;
+      --accent-alt: #b100e8;
+      --accent-third: #f4f4f8;
+      --grid: rgba(0, 229, 255, 0.14);
+      --axis: rgba(240, 250, 255, 0.4);
+      --shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #fafaf8;
+      --bg-panel: rgba(240, 240, 238, 0.96);
+      --bg-soft: rgba(10, 50, 80, 0.05);
+      --border: rgba(0, 0, 0, 0.1);
+      --text: #1a1a1a;
+      --muted: #5c5c66;
+      --accent: #0b4a99;
+      --accent-alt: #e63946;
+      --accent-third: #1a1a1a;
+      --grid: rgba(104, 174, 204, 0.14);
+      --axis: rgba(24, 34, 49, 0.35);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    :root[data-theme="forest"] {
+      --bg-primary: #1b2d1a;
+      --bg-panel: rgba(36, 59, 34, 0.94);
+      --bg-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(127, 212, 76, 0.2);
+      --text: #f5edd6;
+      --muted: #a8c09a;
+      --accent: #7fd44c;
+      --accent-alt: #f9a03f;
+      --accent-third: #f5edd6;
+      --grid: rgba(140, 210, 160, 0.12);
+      --axis: rgba(240, 248, 235, 0.34);
+      --shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    :root[data-theme="sunset"] {
+      --bg-primary: #391b2c;
+      --bg-panel: rgba(62, 29, 47, 0.88);
+      --bg-soft: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 228, 195, 0.14);
+      --text: #fff0d6;
+      --muted: #ffb380;
+      --accent: #ff356b;
+      --accent-alt: #ffd166;
+      --accent-third: #fff0d6;
+      --grid: rgba(255, 207, 143, 0.12);
+      --axis: rgba(255, 243, 222, 0.35);
+      --shadow: 0 10px 25px rgba(107, 45, 139, 0.5);
+    }
+
+    :root[data-theme="ocean"] {
+      --bg-primary: #0a1628;
+      --bg-panel: rgba(17, 43, 71, 0.92);
+      --bg-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(6, 182, 212, 0.3);
+      --text: #e0f2fe;
+      --muted: #7dd3fc;
+      --accent: #06b6d4;
+      --accent-alt: #3b82f6;
+      --accent-third: #e0f2fe;
+      --grid: rgba(98, 194, 222, 0.14);
+      --axis: rgba(238, 248, 255, 0.35);
+      --shadow: 0 0 30px rgba(6, 182, 212, 0.2);
+    }
+
+    :root[data-theme="neon"] {
+      --bg-primary: #000000;
+      --bg-panel: rgba(10, 10, 10, 0.96);
+      --bg-soft: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #ffffff;
+      --muted: #b3b3b3;
+      --accent: #ff00ff;
+      --accent-alt: #39ff14;
+      --accent-third: #ffffff;
+      --grid: rgba(57, 255, 20, 0.1);
+      --axis: rgba(255, 255, 255, 0.34);
+      --shadow: 0 0 10px var(--accent), 0 0 20px var(--accent), 0 0 30px var(--accent);
+    }
+
+    :root[data-theme="aurora"] {
+      --bg-primary: #081028;
+      --bg-panel: rgba(12, 19, 43, 0.88);
+      --bg-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(219, 240, 255, 0.12);
+      --text: #e8fffb;
+      --muted: #90e0d0;
+      --accent: #00ffaa;
+      --accent-alt: #9d00ff;
+      --accent-third: #e8fffb;
+      --grid: rgba(123, 255, 224, 0.12);
+      --axis: rgba(238, 248, 255, 0.35);
+      --shadow: 0 0 20px rgba(0, 255, 170, 0.3), inset 0 0 30px rgba(157, 0, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top center, color-mix(in srgb, var(--accent) 14%, transparent), transparent 26%),
+        linear-gradient(180deg, var(--bg-primary) 0%, color-mix(in srgb, var(--bg-primary) 85%, black) 100%);
+      display: flex;
+      justify-content: center;
+      padding: 22px;
+    }
+
+    .app { width: min(1100px, 100%); display: grid; gap: 18px; }
+    .panel {
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+    .header {
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+    }
+    .header h1 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.6rem); }
+    .subtitle, .copy { margin: 8px 0 0; color: var(--muted); line-height: 1.65; }
+    .theme-tray { display: flex; flex-wrap: wrap; gap: 8px; max-width: 260px; justify-content: flex-end; }
+    .theme-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 0;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+    .theme-btn.active { transform: scale(1.16); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+    .btn-dark { background: linear-gradient(135deg, #62ebff, #152437); }
+    .btn-light { background: linear-gradient(135deg, #ffe0b8, #7fb4d7); }
+    .btn-forest { background: linear-gradient(135deg, #95dd6c, #1f4626); }
+    .btn-sunset { background: linear-gradient(135deg, #ffb765, #ff7fa4); }
+    .btn-ocean { background: linear-gradient(135deg, #58d7ff, #11486a); }
+    .btn-neon { background: linear-gradient(135deg, #ff2be8, #39ff14); }
+    .btn-aurora { background: linear-gradient(135deg, #7dffe0, #a98bff); }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(18rem, 0.72fr); gap: 18px; }
+    .canvas-panel { padding: 16px; }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent),
+        color-mix(in srgb, var(--bg-primary) 88%, black);
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+    .tag {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .controls, .formula-panel { padding: 18px; display: grid; gap: 16px; }
+    .control-row { display: grid; gap: 8px; }
+    .control-row label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .stats { display: grid; gap: 10px; }
+    .stat, .formula-box {
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .stat span { display: block; color: var(--muted); font-size: 0.82rem; margin-bottom: 5px; }
+    .stat strong { font-size: 1.05rem; }
+    .formula-box code { display: block; margin-top: 8px; color: var(--accent); font-weight: 700; }
+
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+      .header { flex-direction: column; }
+      .theme-tray { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="panel header">
+      <div>
+        <p class="copy" style="margin:0;color:var(--accent-third);font-weight:700;">Nuevo laboratorio</p>
+        <h1>Relacion v = lambda f</h1>
+        <p class="subtitle">
+          Ajusta rapidez y frecuencia para ver como cambia la longitud de onda
+          y como todo se mantiene consistente dentro de una sola ecuacion.
+        </p>
+      </div>
+
+      <div class="theme-tray">
+        <button class="theme-btn btn-dark" data-theme="dark" type="button"></button>
+        <button class="theme-btn btn-light" data-theme="light" type="button"></button>
+        <button class="theme-btn btn-forest" data-theme="forest" type="button"></button>
+        <button class="theme-btn btn-sunset" data-theme="sunset" type="button"></button>
+        <button class="theme-btn btn-ocean" data-theme="ocean" type="button"></button>
+        <button class="theme-btn btn-neon" data-theme="neon" type="button"></button>
+        <button class="theme-btn btn-aurora" data-theme="aurora" type="button"></button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel canvas-panel">
+        <div class="canvas-wrap">
+          <div class="tag" id="equationTag">v = lambda f</div>
+          <canvas id="relationCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="panel controls">
+        <div class="control-row">
+          <label for="speedRange">Rapidez v <span id="speedValue">6.0 m/s</span></label>
+          <input id="speedRange" type="range" min="20" max="120" value="60">
+        </div>
+
+        <div class="control-row">
+          <label for="freqRange">Frecuencia f <span id="freqValue">2.0 Hz</span></label>
+          <input id="freqRange" type="range" min="5" max="50" value="20">
+        </div>
+
+        <div class="control-row">
+          <label for="ampRange">Amplitud visual <span id="ampValue">70 px</span></label>
+          <input id="ampRange" type="range" min="30" max="120" value="70">
+        </div>
+
+        <div class="stats">
+          <article class="stat">
+            <span>Longitud de onda</span>
+            <strong id="lambdaStat">3.0 m</strong>
+          </article>
+          <article class="stat">
+            <span>Periodo</span>
+            <strong id="periodStat">0.50 s</strong>
+          </article>
+          <article class="stat">
+            <span>Ciclos por segundo</span>
+            <strong id="cyclesStat">2.0</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel formula-panel">
+      <article class="formula-box">
+        <strong>Relacion central</strong>
+        <p class="copy">
+          Si la rapidez aumenta manteniendo la frecuencia, la longitud de onda crece.
+          Si la frecuencia aumenta manteniendo la rapidez, la longitud de onda disminuye.
+          <code>lambda = v / f</code>
+        </p>
+      </article>
+
+      <article class="formula-box">
+        <strong>Que mirar en la animacion</strong>
+        <p class="copy">
+          Las crestas se separan segun el valor de lambda. El patron se mueve con rapidez v
+          y repite ciclos con frecuencia f.
+        </p>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    const rootEl = document.documentElement;
+    const themeButtons = document.querySelectorAll(".theme-btn");
+    let currentTheme = localStorage.getItem("app-theme") || "dark";
+
+    function applyTheme(themeName) {
+      currentTheme = themeName;
+      rootEl.setAttribute("data-theme", themeName);
+      themeButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.theme === themeName);
+      });
+    }
+
+    themeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        localStorage.setItem("app-theme", button.dataset.theme);
+        applyTheme(button.dataset.theme);
+      });
+    });
+
+    window.addEventListener("message", (event) => {
+      if (event.data?.type === "setTheme" && event.data.theme) {
+        localStorage.setItem("app-theme", event.data.theme);
+        applyTheme(event.data.theme);
+      }
+    });
+
+    applyTheme(currentTheme);
+
+    const canvas = document.getElementById("relationCanvas");
+    const ctx = canvas.getContext("2d");
+    const state = { speed: 6, frequency: 2, amplitude: 70, time: 0, lastTime: 0 };
+
+    const speedRange = document.getElementById("speedRange");
+    const freqRange = document.getElementById("freqRange");
+    const ampRange = document.getElementById("ampRange");
+    const speedValue = document.getElementById("speedValue");
+    const freqValue = document.getElementById("freqValue");
+    const ampValue = document.getElementById("ampValue");
+    const lambdaStat = document.getElementById("lambdaStat");
+    const periodStat = document.getElementById("periodStat");
+    const cyclesStat = document.getElementById("cyclesStat");
+
+    function syncReadout() {
+      const lambda = state.speed / state.frequency;
+      const period = 1 / state.frequency;
+      speedValue.textContent = `${state.speed.toFixed(1)} m/s`;
+      freqValue.textContent = `${state.frequency.toFixed(1)} Hz`;
+      ampValue.textContent = `${state.amplitude} px`;
+      lambdaStat.textContent = `${lambda.toFixed(2)} m`;
+      periodStat.textContent = `${period.toFixed(2)} s`;
+      cyclesStat.textContent = `${state.frequency.toFixed(1)}`;
+    }
+
+    speedRange.addEventListener("input", () => {
+      state.speed = Number(speedRange.value) / 10;
+      syncReadout();
+    });
+    freqRange.addEventListener("input", () => {
+      state.frequency = Number(freqRange.value) / 10;
+      syncReadout();
+    });
+    ampRange.addEventListener("input", () => {
+      state.amplitude = Number(ampRange.value);
+      syncReadout();
+    });
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    syncReadout();
+
+    function drawGrid(width, height) {
+      const styles = getComputedStyle(document.body);
+      ctx.clearRect(0, 0, width, height);
+      ctx.strokeStyle = styles.getPropertyValue("--grid").trim();
+      ctx.lineWidth = 1;
+
+      for (let x = 0; x <= width; x += 40) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y <= height; y += 40) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = styles.getPropertyValue("--axis").trim();
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, height / 2);
+      ctx.lineTo(width, height / 2);
+      ctx.stroke();
+    }
+
+    function drawWave(timestamp) {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!state.lastTime) {
+        state.lastTime = timestamp;
+      }
+      const dt = (timestamp - state.lastTime) / 1000;
+      state.lastTime = timestamp;
+      state.time += dt;
+
+      drawGrid(width, height);
+
+      const styles = getComputedStyle(document.body);
+      const accent = styles.getPropertyValue("--accent").trim();
+      const accentAlt = styles.getPropertyValue("--accent-alt").trim();
+      const accentThird = styles.getPropertyValue("--accent-third").trim();
+
+      const lambda = state.speed / state.frequency;
+      const lambdaPx = Math.max(80, lambda * 70);
+      const omega = 2 * Math.PI * state.frequency;
+      const midY = height / 2;
+
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 6;
+      ctx.lineCap = "round";
+      ctx.shadowBlur = currentTheme === "neon" ? 18 : 12;
+      ctx.shadowColor = accent;
+      ctx.beginPath();
+      for (let x = 0; x <= width; x += 3) {
+        const phase = (2 * Math.PI * x) / lambdaPx - omega * state.time;
+        const y = midY - state.amplitude * Math.sin(phase);
+        if (x === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      const crestX = (omega * state.time * lambdaPx) / (2 * Math.PI);
+      const crestA = ((crestX % lambdaPx) + lambdaPx) % lambdaPx;
+      const crestB = crestA + lambdaPx;
+      ctx.strokeStyle = accentAlt;
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(crestA, midY - state.amplitude - 30);
+      ctx.lineTo(crestA, midY + state.amplitude + 30);
+      ctx.moveTo(crestB, midY - state.amplitude - 30);
+      ctx.lineTo(crestB, midY + state.amplitude + 30);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = accentThird;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(crestA, midY - state.amplitude - 48);
+      ctx.lineTo(crestB, midY - state.amplitude - 48);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(crestA, midY - state.amplitude - 48);
+      ctx.lineTo(crestA + 18, midY - state.amplitude - 62);
+      ctx.moveTo(crestA, midY - state.amplitude - 48);
+      ctx.lineTo(crestA + 18, midY - state.amplitude - 34);
+      ctx.moveTo(crestB, midY - state.amplitude - 48);
+      ctx.lineTo(crestB - 18, midY - state.amplitude - 62);
+      ctx.moveTo(crestB, midY - state.amplitude - 48);
+      ctx.lineTo(crestB - 18, midY - state.amplitude - 34);
+      ctx.stroke();
+
+      ctx.fillStyle = accentThird;
+      ctx.font = "700 15px Bricolage Grotesque, sans-serif";
+      ctx.fillText("lambda", crestA + 18, midY - state.amplitude - 58);
+
+      requestAnimationFrame(drawWave);
+    }
+
+    requestAnimationFrame(drawWave);
+  </script>
+</body>
+</html>

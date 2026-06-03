@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio: Pulso viajero</title>
+  <style>
+    :root,
+    :root[data-theme="dark"] {
+      --bg-primary: #0e0e10;
+      --bg-panel: rgba(28, 28, 34, 0.96);
+      --bg-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(0, 229, 255, 0.25);
+      --text: #f4f4f8;
+      --muted: #8e8ea0;
+      --accent: #00e5ff;
+      --accent-alt: #b100e8;
+      --danger: #f4f4f8;
+      --grid: rgba(0, 229, 255, 0.14);
+      --axis: rgba(240, 250, 255, 0.4);
+      --shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #fafaf8;
+      --bg-panel: rgba(240, 240, 238, 0.96);
+      --bg-soft: rgba(10, 50, 80, 0.05);
+      --border: rgba(0, 0, 0, 0.1);
+      --text: #1a1a1a;
+      --muted: #5c5c66;
+      --accent: #0b4a99;
+      --accent-alt: #e63946;
+      --danger: #1a1a1a;
+      --grid: rgba(104, 174, 204, 0.14);
+      --axis: rgba(24, 34, 49, 0.35);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    :root[data-theme="forest"] {
+      --bg-primary: #1b2d1a;
+      --bg-panel: rgba(36, 59, 34, 0.94);
+      --bg-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(127, 212, 76, 0.2);
+      --text: #f5edd6;
+      --muted: #a8c09a;
+      --accent: #7fd44c;
+      --accent-alt: #f9a03f;
+      --danger: #f2b05f;
+      --grid: rgba(140, 210, 160, 0.12);
+      --axis: rgba(240, 248, 235, 0.34);
+      --shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    :root[data-theme="sunset"] {
+      --bg-primary: #391b2c;
+      --bg-panel: rgba(62, 29, 47, 0.88);
+      --bg-soft: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 228, 195, 0.14);
+      --text: #fff0d6;
+      --muted: #ffb380;
+      --accent: #ff356b;
+      --accent-alt: #ffd166;
+      --danger: #ffb347;
+      --grid: rgba(255, 207, 143, 0.12);
+      --axis: rgba(255, 243, 222, 0.35);
+      --shadow: 0 10px 25px rgba(107, 45, 139, 0.5);
+    }
+
+    :root[data-theme="ocean"] {
+      --bg-primary: #0a1628;
+      --bg-panel: rgba(17, 43, 71, 0.92);
+      --bg-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(6, 182, 212, 0.3);
+      --text: #e0f2fe;
+      --muted: #7dd3fc;
+      --accent: #06b6d4;
+      --accent-alt: #3b82f6;
+      --danger: #38bdf8;
+      --grid: rgba(98, 194, 222, 0.14);
+      --axis: rgba(238, 248, 255, 0.35);
+      --shadow: 0 0 30px rgba(6, 182, 212, 0.2);
+    }
+
+    :root[data-theme="neon"] {
+      --bg-primary: #000000;
+      --bg-panel: rgba(10, 10, 10, 0.96);
+      --bg-soft: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #ffffff;
+      --muted: #b3b3b3;
+      --accent: #ff00ff;
+      --accent-alt: #39ff14;
+      --danger: #ffff00;
+      --grid: rgba(57, 255, 20, 0.1);
+      --axis: rgba(255, 255, 255, 0.34);
+      --shadow: 0 0 10px var(--accent), 0 0 20px var(--accent), 0 0 30px var(--accent);
+    }
+
+    :root[data-theme="aurora"] {
+      --bg-primary: #081028;
+      --bg-panel: rgba(12, 19, 43, 0.88);
+      --bg-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(219, 240, 255, 0.12);
+      --text: #e8fffb;
+      --muted: #90e0d0;
+      --accent: #00ffaa;
+      --accent-alt: #9d00ff;
+      --danger: #6fe8ff;
+      --grid: rgba(123, 255, 224, 0.12);
+      --axis: rgba(238, 248, 255, 0.35);
+      --shadow: 0 0 20px rgba(0, 255, 170, 0.3), inset 0 0 30px rgba(157, 0, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 14%, transparent), transparent 24%),
+        linear-gradient(180deg, var(--bg-primary) 0%, color-mix(in srgb, var(--bg-primary) 85%, black) 100%);
+      display: flex;
+      justify-content: center;
+      padding: 22px;
+    }
+
+    .app {
+      width: min(1100px, 100%);
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .header {
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+    }
+
+    .subtitle,
+    .meta-copy,
+    .formula-copy {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .theme-tray {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      max-width: 260px;
+    }
+
+    .theme-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 0;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .theme-btn.active {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .btn-dark { background: linear-gradient(135deg, #62ebff, #152437); }
+    .btn-light { background: linear-gradient(135deg, #ffe0b8, #7fb4d7); }
+    .btn-forest { background: linear-gradient(135deg, #95dd6c, #1f4626); }
+    .btn-sunset { background: linear-gradient(135deg, #ffb765, #ff7fa4); }
+    .btn-ocean { background: linear-gradient(135deg, #58d7ff, #11486a); }
+    .btn-neon { background: linear-gradient(135deg, #ff2be8, #39ff14); }
+    .btn-aurora { background: linear-gradient(135deg, #7dffe0, #a98bff); }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(18rem, 0.72fr);
+      gap: 18px;
+    }
+
+    .canvas-panel {
+      padding: 16px;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent),
+        color-mix(in srgb, var(--bg-primary) 88%, black);
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .canvas-label {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .controls {
+      padding: 18px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .control-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .control-row label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .toggle-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .choice-btn,
+    .ghost-btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text);
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .choice-btn.active {
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 44%, transparent);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      padding: 12px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 5px;
+    }
+
+    .stat strong {
+      font-size: 1.05rem;
+    }
+
+    .formula-panel {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .formula-box {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .formula-box code {
+      display: block;
+      margin-top: 8px;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .header {
+        flex-direction: column;
+      }
+
+      .theme-tray {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="panel header">
+      <div>
+        <p class="meta-copy" style="margin:0;color:var(--accent-alt);font-weight:700;">Nuevo laboratorio</p>
+        <h1>Pulso viajero</h1>
+        <p class="subtitle">
+          Observa como un perfil localizado puede moverse hacia derecha o izquierda sin cambiar
+          su forma esencial mientras la rapidez se mantiene constante.
+        </p>
+      </div>
+
+      <div class="theme-tray" id="themeTray">
+        <button class="theme-btn btn-dark" data-theme="dark" type="button"></button>
+        <button class="theme-btn btn-light" data-theme="light" type="button"></button>
+        <button class="theme-btn btn-forest" data-theme="forest" type="button"></button>
+        <button class="theme-btn btn-sunset" data-theme="sunset" type="button"></button>
+        <button class="theme-btn btn-ocean" data-theme="ocean" type="button"></button>
+        <button class="theme-btn btn-neon" data-theme="neon" type="button"></button>
+        <button class="theme-btn btn-aurora" data-theme="aurora" type="button"></button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel canvas-panel">
+        <div class="canvas-wrap">
+          <div class="canvas-label" id="formulaTag">y(x,t) = f(x - vt)</div>
+          <canvas id="waveCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="panel controls">
+        <div class="control-row">
+          <label>Sentido del pulso <span id="dirValue">Derecha</span></label>
+          <div class="toggle-row">
+            <button class="choice-btn active" id="rightBtn" type="button">Derecha</button>
+            <button class="choice-btn" id="leftBtn" type="button">Izquierda</button>
+            <button class="ghost-btn" id="pauseBtn" type="button">Pausar</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="ampRange">Amplitud <span id="ampValue">90 px</span></label>
+          <input id="ampRange" type="range" min="30" max="150" value="90">
+        </div>
+
+        <div class="control-row">
+          <label for="widthRange">Anchura del pulso <span id="widthValue">90 px</span></label>
+          <input id="widthRange" type="range" min="45" max="170" value="90">
+        </div>
+
+        <div class="control-row">
+          <label for="speedRange">Rapidez <span id="speedValue">180 px/s</span></label>
+          <input id="speedRange" type="range" min="60" max="320" value="180">
+        </div>
+
+        <div class="stats">
+          <article class="stat">
+            <span>Centro actual</span>
+            <strong id="centerStat">0 px</strong>
+          </article>
+          <article class="stat">
+            <span>Ecuacion activa</span>
+            <strong id="eqStat">f(x - vt)</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel formula-panel">
+      <article class="formula-box">
+        <strong>Interpretacion</strong>
+        <p class="formula-copy">
+          Si el perfil conserva su forma y se desplaza a la derecha, usamos <code>y(x,t) = f(x - vt)</code>.
+          Si va a la izquierda, usamos <code>y(x,t) = f(x + vt)</code>.
+        </p>
+      </article>
+
+      <article class="formula-box">
+        <strong>Que comprobar aqui</strong>
+        <p class="formula-copy">
+          Cambia la rapidez y confirma que la forma del pulso no se estira por si sola. La variacion principal
+          es de posicion, no de perfil.
+        </p>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    const rootEl = document.documentElement;
+    const themeButtons = document.querySelectorAll(".theme-btn");
+    let currentTheme = localStorage.getItem("app-theme") || "dark";
+
+    function applyTheme(themeName) {
+      currentTheme = themeName;
+      rootEl.setAttribute("data-theme", themeName);
+      themeButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.theme === themeName);
+      });
+    }
+
+    themeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        localStorage.setItem("app-theme", button.dataset.theme);
+        applyTheme(button.dataset.theme);
+      });
+    });
+
+    window.addEventListener("message", (event) => {
+      if (event.data?.type === "setTheme" && event.data.theme) {
+        localStorage.setItem("app-theme", event.data.theme);
+        applyTheme(event.data.theme);
+      }
+    });
+
+    applyTheme(currentTheme);
+
+    const canvas = document.getElementById("waveCanvas");
+    const ctx = canvas.getContext("2d");
+    const state = {
+      amplitude: 90,
+      width: 90,
+      speed: 180,
+      direction: 1,
+      paused: false,
+      center: -220,
+      lastTime: 0
+    };
+
+    const ampRange = document.getElementById("ampRange");
+    const widthRange = document.getElementById("widthRange");
+    const speedRange = document.getElementById("speedRange");
+    const ampValue = document.getElementById("ampValue");
+    const widthValue = document.getElementById("widthValue");
+    const speedValue = document.getElementById("speedValue");
+    const centerStat = document.getElementById("centerStat");
+    const eqStat = document.getElementById("eqStat");
+    const formulaTag = document.getElementById("formulaTag");
+    const dirValue = document.getElementById("dirValue");
+    const rightBtn = document.getElementById("rightBtn");
+    const leftBtn = document.getElementById("leftBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+
+    function syncReadout() {
+      ampValue.textContent = `${state.amplitude} px`;
+      widthValue.textContent = `${state.width} px`;
+      speedValue.textContent = `${state.speed} px/s`;
+      centerStat.textContent = `${state.center.toFixed(0)} px`;
+      const formula = state.direction === 1 ? "f(x - vt)" : "f(x + vt)";
+      eqStat.textContent = formula;
+      formulaTag.textContent = `y(x,t) = ${formula}`;
+      dirValue.textContent = state.direction === 1 ? "Derecha" : "Izquierda";
+      rightBtn.classList.toggle("active", state.direction === 1);
+      leftBtn.classList.toggle("active", state.direction === -1);
+      pauseBtn.textContent = state.paused ? "Reanudar" : "Pausar";
+    }
+
+    ampRange.addEventListener("input", () => {
+      state.amplitude = Number(ampRange.value);
+      syncReadout();
+    });
+
+    widthRange.addEventListener("input", () => {
+      state.width = Number(widthRange.value);
+      syncReadout();
+    });
+
+    speedRange.addEventListener("input", () => {
+      state.speed = Number(speedRange.value);
+      syncReadout();
+    });
+
+    rightBtn.addEventListener("click", () => {
+      state.direction = 1;
+      syncReadout();
+    });
+
+    leftBtn.addEventListener("click", () => {
+      state.direction = -1;
+      syncReadout();
+    });
+
+    pauseBtn.addEventListener("click", () => {
+      state.paused = !state.paused;
+      syncReadout();
+    });
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    syncReadout();
+
+    function drawGrid(width, height) {
+      const styles = getComputedStyle(document.body);
+      ctx.clearRect(0, 0, width, height);
+      ctx.strokeStyle = styles.getPropertyValue("--grid").trim();
+      ctx.lineWidth = 1;
+
+      for (let x = 0; x <= width; x += 40) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+
+      for (let y = 0; y <= height; y += 40) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = styles.getPropertyValue("--axis").trim();
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, height / 2);
+      ctx.lineTo(width, height / 2);
+      ctx.stroke();
+    }
+
+    function pulseValue(x, center, amplitude, width) {
+      const dx = x - center;
+      return amplitude * Math.exp(-(dx * dx) / (2 * width * width));
+    }
+
+    function drawPulse(timestamp) {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!state.lastTime) {
+        state.lastTime = timestamp;
+      }
+
+      const dt = (timestamp - state.lastTime) / 1000;
+      state.lastTime = timestamp;
+
+      if (!state.paused) {
+        state.center += state.direction * state.speed * dt;
+      }
+
+      if (state.center > width + 180) {
+        state.center = -180;
+      }
+      if (state.center < -180) {
+        state.center = width + 180;
+      }
+
+      drawGrid(width, height);
+
+      const styles = getComputedStyle(document.body);
+      const accent = styles.getPropertyValue("--accent").trim();
+      const accentAlt = styles.getPropertyValue("--accent-alt").trim();
+      const danger = styles.getPropertyValue("--danger").trim();
+
+      ctx.save();
+      ctx.shadowBlur = currentTheme === "neon" ? 18 : 10;
+      ctx.shadowColor = accent;
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 6;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+
+      let started = false;
+      for (let x = 0; x <= width; x += 4) {
+        const y = height / 2 - pulseValue(x, state.center, state.amplitude, state.width);
+        if (!started) {
+          ctx.moveTo(x, y);
+          started = true;
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = accentAlt;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(state.center, 30);
+      ctx.lineTo(state.center, height - 30);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = danger;
+      ctx.font = "700 15px Bricolage Grotesque, sans-serif";
+      ctx.fillText("centro del pulso", state.center + 12, 38);
+
+      syncReadout();
+      requestAnimationFrame(drawPulse);
+    }
+
+    requestAnimationFrame(drawPulse);
+  </script>
+</body>
+</html>
